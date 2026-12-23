@@ -1,0 +1,9 @@
+/* Every design value. app.js sets only --split (live swipe position, on .stage). */
+:root{
+  --bg:#f3f6f7; --panel:#fff; --hover:#eaf0f1; --ink:#16282f; --ink-soft:#50656d; --edge:#cdd8db; --accent:#16282f; --accent-ink:#fff;
+  --astra:#a34e00; --claude:#0b5f8a; --sky:#dce9f0;
+  --font:"Segoe UI",system-ui,sans-serif; --fs-title:20px; --fs-section:17px; --fs-body:14px; --fs-small:12.5px; --fw-strong:600; --lh:1.5;
+  --sp-1:4px; --sp-2:8px; --sp-3:14px; --sp-4:22px; --sp-5:40px; --radius:6px; --measure:72ch; --table-w:1040px; --stage-h:66dvh;
+  --shadow:0 2px 8px rgb(22 40 47 / .18); --dur-fast:140ms; --z-label:3;
+}
+@media (max-width:760px){ :root{ --stage-h:74dvh; --sp-5:26px; --sp-4:14px; } }
