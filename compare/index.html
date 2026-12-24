@@ -6,7 +6,7 @@
 <header class="topbar"><h1 class="topbar-title">Baakenhafenbrücke: two reconstructions</h1><p class="topbar-lead">Astra and Claude models in the same place, with one shared camera</p><a class="topbar-link" href="../">Open the Astra viewer</a></header>
 <nav class="controls" aria-label="Viewer controls">
   <div class="mode-buttons"><button class="button mode-button mode-side" data-mode="side" aria-pressed="true">Side by side</button><button class="button mode-button mode-swipe" data-mode="swipe" aria-pressed="false">Swipe</button><button class="button mode-button mode-blend" data-mode="blend" aria-pressed="false">Blend</button></div>
-  <div class="view-buttons"><button class="button view-button view-overview" data-view="overview" aria-pressed="true">Overview</button><button class="button view-button view-west" data-view="west" aria-pressed="false">West side</button><button class="button view-button view-pier" data-view="pier" aria-pressed="false">South pier</button><button class="button view-button view-underside" data-view="underside" aria-pressed="false">Underside</button><button class="button view-button view-steps" data-view="steps" aria-pressed="false">Steps</button><button class="button view-button view-top" data-view="top" aria-pressed="false">Top</button></div>
+  <div class="view-buttons"><button class="button view-button view-overview" data-view="overview" aria-pressed="true">Overview</button><button class="button view-button view-west" data-view="west" aria-pressed="false">West side</button><button class="button view-button view-pier" data-view="pier" aria-pressed="false">South pier</button><button class="button view-button view-underside" data-view="underside" aria-pressed="false">Underside</button><button class="button view-button view-steps" data-view="steps" aria-pressed="false">Steps</button><button class="button view-button view-crossing" data-view="crossing" aria-pressed="false">Crossing</button><button class="button view-button view-top" data-view="top" aria-pressed="false">Top</button></div>
   <div class="layer-toggles"><label class="toggle"><input class="city-toggle" type="checkbox" checked>City</label><label class="toggle"><input class="water-toggle" type="checkbox" checked>Water</label><label class="toggle"><input class="height-toggle" type="checkbox">Match road heights</label></div>
 </nav>
 <main>
@@ -18,7 +18,10 @@
   <div class="mix" hidden><span class="mix-astra col-astra">Astra</span><input class="mix-slider" type="range" min="0" max="100" value="50" aria-label="Balance between the Astra and Claude models"><span class="mix-claude col-claude">Claude</span></div>
   <section class="findings">
     <h2 class="section-title">What differs</h2>
-    <p class="text">The two models agree on where the bridge is: their centres are 0.2 m apart and their axes are parallel. They disagree on the piers. Astra puts them 60 m apart, Claude 78 m. The published spans and site photos support 78 m, so the Astra piers and lamp masts stand several metres from their real positions. Astra has far more detailed railings and supplies the city model shown here.</p>
+    <p class="text">Both models now show the street markings, dividers and other small parts. The remaining difference is mostly position. Astra puts the piers 60 m apart, Claude 78 m, and the published spans and site photos support 78 m. Astra’s hatching slopes the opposite way to the real one, and it has one long traffic island where the bridge has two short ones. Astra has the city around the bridge and closely matched railing bars.</p>
+    <h2 class="section-title">Same instructions for both</h2>
+    <p class="text">Astra had been asked to pay more attention to details such as street markings and dividers. The first Claude model had not, so the first comparison was uneven. Claude has now had the same instruction and the same photos. The added details were measured in the city orthophoto and the photos, not copied from Astra, but Claude had already seen the Astra model by then.</p>
+    <h2 class="section-title">Position and shape</h2>
     <div class="table-wrap"><table class="table">
       <thead><tr class="row"><th class="cell">Measurement</th><th class="cell col-astra">Astra</th><th class="cell col-claude">Claude</th><th class="cell">Reference</th></tr></thead>
       <tbody>
@@ -28,13 +31,34 @@
         <tr class="row"><td class="cell row-name">Deck outline overlap</td><td class="cell">90 %</td><td class="cell">98 %, built from the reference</td><td class="cell cell-ref">City survey polygon, 4,107 m²</td></tr>
         <tr class="row"><td class="cell row-name">Road level at mid-bridge</td><td class="cell">9.45 m</td><td class="cell">10.23 m, built from the reference</td><td class="cell cell-ref">About 10.2 m, city 3D mesh</td></tr>
         <tr class="row"><td class="cell row-name">Cross-girder spacing</td><td class="cell">1.94 m</td><td class="cell">3.06 m, built from the reference</td><td class="cell cell-ref">3.06 m, measured in photos</td></tr>
-        <tr class="row"><td class="cell row-name">Railings</td><td class="cell">Individual bars</td><td class="cell">Simplified posts and rails</td><td class="cell cell-ref">Real bridge has closely spaced bars</td></tr>
-        <tr class="row"><td class="cell row-name">Triangles in the bridge</td><td class="cell">170,672</td><td class="cell">41,404</td><td class="cell cell-ref">Detail, not accuracy</td></tr>
-        <tr class="row"><td class="cell row-name">Data behind it</td><td class="cell">Display model (glTF)</td><td class="cell">IFC model with source and accuracy per part</td><td class="cell cell-ref"></td></tr>
+      </tbody></table></div>
+    <h2 class="section-title">Street and edge details</h2>
+    <div class="table-wrap"><table class="table">
+      <thead><tr class="row"><th class="cell">Detail</th><th class="cell col-astra">Astra</th><th class="cell col-claude">Claude</th><th class="cell">Reference</th></tr></thead>
+      <tbody>
+        <tr class="row"><td class="cell row-name">Lines beside the cycle strips</td><td class="cell">Present, about 1.1 m too far out</td><td class="cell">Present, placed from the reference</td><td class="cell cell-ref">4.75 m west and 4.52 m east of the axis, orthophoto</td></tr>
+        <tr class="row"><td class="cell row-name">Median hatching</td><td class="cell">Present, slopes the opposite way, about 1.15 m apart</td><td class="cell">Present, placed from the reference</td><td class="cell cell-ref">Bars about 1.6 m apart, orthophoto</td></tr>
+        <tr class="row"><td class="cell row-name">Traffic islands</td><td class="cell">One, 9.3 m long</td><td class="cell">Two, 2.8 m long, with a gap to cross</td><td class="cell cell-ref">Two, orthophoto and photos</td></tr>
+        <tr class="row"><td class="cell row-name">Keep-right signs</td><td class="cell">Two</td><td class="cell">Two</td><td class="cell cell-ref">Two, photos</td></tr>
+        <tr class="row"><td class="cell row-name">Cycle symbols on the road</td><td class="cell">None</td><td class="cell">10</td><td class="cell cell-ref">White symbols in the orthophoto; type seen in a photo</td></tr>
+        <tr class="row"><td class="cell row-name">Parapet openings with fins at the crossing</td><td class="cell">None</td><td class="cell">Both sides, three fins each</td><td class="cell cell-ref">Orthophoto and photos</td></tr>
+        <tr class="row"><td class="cell row-name">Rows of holes in the parapet</td><td class="cell">None</td><td class="cell">West measured, east assumed the same</td><td class="cell cell-ref">Photo, west side only</td></tr>
+        <tr class="row"><td class="cell row-name">Footway steps</td><td class="cell">Present</td><td class="cell">Present</td><td class="cell cell-ref">Orthophoto and photo</td></tr>
+        <tr class="row"><td class="cell row-name">Railing bars</td><td class="cell">Every 0.11 m</td><td class="cell">Every 0.12 m, built from the reference</td><td class="cell cell-ref">0.12 m, photo</td></tr>
+        <tr class="row"><td class="cell row-name">Red and white navigation marks</td><td class="cell">Four; the two on the west are about 1 m and 4 m off</td><td class="cell">Two on the west, built from the reference</td><td class="cell cell-ref">West side in two photos; east side not visible</td></tr>
+        <tr class="row"><td class="cell row-name">City around the bridge</td><td class="cell">Yes</td><td class="cell">No, borrowed from Astra here</td><td class="cell cell-ref"></td></tr>
+      </tbody></table></div>
+    <h2 class="section-title">The data</h2>
+    <div class="table-wrap"><table class="table">
+      <thead><tr class="row"><th class="cell">Item</th><th class="cell col-astra">Astra</th><th class="cell col-claude">Claude</th><th class="cell">Reference</th></tr></thead>
+      <tbody>
+        <tr class="row"><td class="cell row-name">Triangles in the bridge</td><td class="cell">170,672</td><td class="cell">99,584</td><td class="cell cell-ref">Amount of detail, not accuracy</td></tr>
+        <tr class="row"><td class="cell row-name">Format</td><td class="cell">Display model (glTF)</td><td class="cell">IFC model with source and accuracy per part</td><td class="cell cell-ref"></td></tr>
       </tbody></table></div>
     <h2 class="section-title">How to read this</h2>
-    <p class="text">Claude made both this comparison and one of the models. Where a cell says “built from the reference”, agreement is expected and proves little. The check photo is the fairest test. Its figures include error in the camera position, which was solved from the lamp masts.</p>
-    <p class="text">The Astra viewer describes its heights as approximate and takes its 60 m main span from the 2014 German Bridge Prize sheet. “Match road heights” raises the Astra bridge by 0.76 m, the median gap, so shapes can be compared alone. The Claude model has no measured geometry below low water.</p>
+    <p class="text">Claude made both this comparison and one of the models. Where a cell says “built from the reference” or “placed from the reference”, agreement is expected and proves little. The check photo is the fairest test. Its figures include error in the camera position, which was solved from the lamp masts.</p>
+    <p class="text">Equal instructions do not make the conditions identical. Claude used city survey data and several rounds of correction. What Astra used beyond its viewer’s own notes is not known here. Those notes describe its heights as approximate and take the 60 m main span from the 2014 German Bridge Prize sheet.</p>
+    <p class="text">“Match road heights” raises the Astra bridge by 0.76 m, the median gap, so shapes can be compared alone. In the Claude model, holes, slots and panel joints are dark inlays, kerb and island heights are estimates, and nothing is measured below low water.</p>
     <p class="sources">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL 1.0. City and water models from the Astra viewer, approximate. GCG2016 geoid © BKG, CC BY 4.0. Claude model based on data from Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (<a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>), modified. <a href="lib/Cesium-license.txt">CesiumJS licences</a>.</p>
   </section>
 </main>

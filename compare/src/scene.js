@@ -5,7 +5,7 @@ const ORBIT=.006, ZOOM_STEP=.135;      // radians per pixel, zoom per wheel notc
 const RESOLUTION=1.5;                  // max rendered pixels per CSS pixel, 1-2
 const SKY='#dce9f0';                   // same as --sky
 // name: focus x,y,z · heading · pitch · distance
-export const VIEWS={overview:[4,0,2,.56,.45,215],west:[0,0,7,Math.PI,.07,170],pier:[-34,0,4,3.93,.08,46],underside:[-34,-1,6.5,4.0,-.07,34],steps:[44,9.5,9,1.97,.30,42],top:[0,0,6,1.9666,1.57076,180]};
+export const VIEWS={overview:[4,0,2,.56,.45,215],west:[0,0,7,Math.PI,.07,170],pier:[-34,0,4,3.93,.08,46],underside:[-34,-1,6.5,4.0,-.07,34],steps:[44,9.5,9,1.97,.30,42],crossing:[0,0,10,2.25,.42,27],top:[0,0,6,1.9666,1.57076,180]};
 export async function createScene(stage,hosts){
   const C=window.Cesium,T=C.Matrix4.fromArray(await fetch('data/placement.json').then(r=>r.json())),v=(x,y,z)=>new C.Cartesian3(x,y,z);
   C.CreditDisplay.cesiumCredit=new C.Credit('<a href="https://cesium.com/" target="_blank"><img alt="CesiumJS" width="90" src="lib/cesium-logo.png"></a>',true);

@@ -23,11 +23,11 @@ Set from code: `--split` (swipe position, live value) on `.stage`.
 ### 1. Header
 Title, one-line description, link to the Astra viewer.
 ### 2. Controls
-Compare mode (Side by side, Swipe, Blend), views, City / Water / Match road heights.
+Compare mode (Side by side, Swipe, Blend), views (Overview, West side, South pier, Underside, Steps, Crossing, Top), City / Water / Match road heights.
 ### 3. Stage
 Two Cesium panes with one camera; Astra left, Claude right. Swipe and Blend stack them and show a slider. States: loading, error.
 ### 4. Findings
-Summary, table of measurements, notes on how fair each check is, sources.
+Summary, how both models were instructed, three tables (position and shape, street and edge details, data), notes on how fair each check is, sources.
 Below 760 px the two panes stack vertically.
 
 ## Motion
