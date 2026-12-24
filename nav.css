@@ -1,0 +1,11 @@
+/* Page switcher shared by the Astra, Claude and Compare pages. All its design values are the tokens below; none is set from code. */
+:root{
+  --nav-bg:#16282f; --nav-ink:#d5e0e4; --nav-hover:#29424c; --nav-current-bg:#fff; --nav-current-ink:#16282f; --nav-focus:#8ecbe8;
+  --nav-font:"Segoe UI",system-ui,sans-serif; --nav-size:14px; --nav-gap:4px; --nav-pad:6px 14px; --nav-radius:6px; --nav-dur:140ms;
+}
+.site-nav{display:flex;gap:var(--nav-gap);padding:var(--nav-pad);background:var(--nav-bg);font:var(--nav-size)/1.4 var(--nav-font)}
+.site-nav .site-link{padding:var(--nav-pad);border-radius:var(--nav-radius);color:var(--nav-ink);text-decoration:none;transition:background var(--nav-dur)}
+.site-nav .site-link:hover{background:var(--nav-hover)}
+.site-nav .site-link:focus-visible{outline:2px solid var(--nav-focus);outline-offset:1px}
+.site-nav .site-link[aria-current=page]{background:var(--nav-current-bg);color:var(--nav-current-ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){.site-nav .site-link{transition:none}}

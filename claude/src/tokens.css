@@ -1,0 +1,9 @@
+/* Every design value lives here. No token is set from JavaScript; scene.js only reads --bg, --accent, --high, --medium, --low. */
+:root{
+  --bg:#e3e9ee; --panel:#fff; --ink:#1c252c; --ink-soft:#55636e; --edge:#cdd6dd; --hover:#eef2f5;
+  --accent:#a83a16; --accent-ink:#fff; --high:#2f7d5b; --medium:#c98a1b; --low:#b5403a;
+  --font:"Segoe UI",system-ui,sans-serif; --fs-title:18px; --fs-body:14px; --fs-small:12.5px; --fw-strong:600; --lh:1.45;
+  --sp-1:4px; --sp-2:8px; --sp-3:14px; --sp-4:20px; --radius:6px; --side-w:250px; --card-w:330px;
+  --shadow:0 4px 18px rgb(28 37 44 / .16); --dur-fast:140ms;
+}
+@media (max-width:760px){ :root{ --side-w:100%; --card-w:auto; --fs-title:16px; } }

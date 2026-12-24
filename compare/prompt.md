@@ -21,7 +21,7 @@ Set from code: `--split` (swipe position, live value) on `.stage`.
 
 ## Layout
 ### 1. Header
-Title, one-line description, link to the Astra viewer.
+Title and one-line description. On the website, `scripts/build_site.py` adds the page switcher (Astra, Claude, Compare) above it.
 ### 2. Controls
 Compare mode (Side by side, Swipe, Blend), views (Overview, West side, South pier, Underside, Steps, Crossing, Top), City / Water / Match road heights.
 ### 3. Stage

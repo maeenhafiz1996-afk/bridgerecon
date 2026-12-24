@@ -2,7 +2,7 @@
 body{margin:0;font:var(--fs-body)/var(--lh) var(--font);color:var(--ink);background:var(--bg)}
 a{color:var(--claude)} :focus-visible{outline:2px solid var(--claude);outline-offset:2px} input{accent-color:var(--accent)}
 .topbar,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-4);padding:var(--sp-2) var(--sp-4);background:var(--panel)}
-.topbar-title{margin:0;font-size:var(--fs-title);font-weight:var(--fw-strong)} .topbar-lead{margin:0;color:var(--ink-soft)} .topbar-link{margin-left:auto}
+.topbar-title{margin:0;font-size:var(--fs-title);font-weight:var(--fw-strong)} .topbar-lead{margin:0;color:var(--ink-soft)}
 .controls{border-block:1px solid var(--edge)} .mode-buttons,.view-buttons,.layer-toggles{display:flex;flex-wrap:wrap;gap:var(--sp-1)} .layer-toggles{gap:var(--sp-1) var(--sp-3);margin-left:auto}
 .button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--sp-1) var(--sp-3);cursor:pointer;transition:background var(--dur-fast)}
 .button:hover{background:var(--hover)} .button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -24,4 +24,4 @@ a{color:var(--claude)} :focus-visible{outline:2px solid var(--claude);outline-of
 .table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius)}
 .table{width:100%;min-width:640px;border-collapse:collapse;font-variant-numeric:tabular-nums} .cell{padding:var(--sp-2) var(--sp-3);text-align:left;vertical-align:top;border-bottom:1px solid var(--edge)} .row:last-child .cell{border-bottom:0} .row-name{font-weight:var(--fw-strong)} .cell-ref{color:var(--ink-soft)}
 .sources{max-width:var(--measure);font-size:var(--fs-small);color:var(--ink-soft)}
-@media (max-width:760px){.stage{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.topbar-link,.layer-toggles{margin-left:0}}
+@media (max-width:760px){.stage{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.layer-toggles{margin-left:0}}
