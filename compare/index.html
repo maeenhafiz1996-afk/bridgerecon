@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Baakenhafenbrücke: Astra and Claude models compared</title>
 <meta name="description" content="Two 3D reconstructions of the Baakenhafenbrücke in Hamburg under one shared camera, with measured differences.">
-<link rel="stylesheet" href="src/tokens.css?v=6c48be767a"><link rel="stylesheet" href="src/style.css?v=6c48be767a"><link rel="stylesheet" href="../nav.css?v=6c48be767a"></head>
+<link rel="stylesheet" href="src/tokens.css?v=82946ee82c"><link rel="stylesheet" href="src/style.css?v=82946ee82c"><link rel="stylesheet" href="../nav.css?v=82946ee82c"></head>
 <body><div class="site-nav" role="navigation" aria-label="Pages"><a class="site-link" href="../astra/">Astra</a><a class="site-link" href="../claude/">Claude</a><a class="site-link" href="../compare/" aria-current="page">Compare</a></div>
 <header class="topbar"><h1 class="topbar-title">Baakenhafenbrücke: two reconstructions</h1><p class="topbar-lead">Astra and Claude models in the same place, with one shared camera</p></header>
 <nav class="controls" aria-label="Viewer controls">
@@ -53,7 +53,7 @@
       <thead><tr class="row"><th class="cell">Item</th><th class="cell col-astra">Astra</th><th class="cell col-claude">Claude</th><th class="cell">Reference</th></tr></thead>
       <tbody>
         <tr class="row"><td class="cell row-name">Triangles in the bridge</td><td class="cell">170,672</td><td class="cell">99,584</td><td class="cell cell-ref">Amount of detail, not accuracy</td></tr>
-        <tr class="row"><td class="cell row-name">Format</td><td class="cell">Display model (glTF)</td><td class="cell">IFC model with source and accuracy per part</td><td class="cell cell-ref"></td></tr>
+        <tr class="row"><td class="cell row-name">Format</td><td class="cell">IFC model, 1,292 named parts, no materials or accuracy data</td><td class="cell">IFC model, 209 parts with material, source and accuracy</td><td class="cell cell-ref"></td></tr>
       </tbody></table></div>
     <h2 class="section-title">How to read this</h2>
     <p class="text">Claude made both this comparison and one of the models. Where a cell says “built from the reference” or “placed from the reference”, agreement is expected and proves little. The check photo is the fairest test. Its figures include error in the camera position, which was solved from the lamp masts.</p>
@@ -62,5 +62,5 @@
     <p class="sources">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL 1.0. City and water models from the Astra viewer, approximate. GCG2016 geoid © BKG, CC BY 4.0. Claude model based on data from Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (<a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>), modified. <a href="lib/Cesium-license.txt">CesiumJS licences</a>.</p>
   </section>
 </main>
-<script>window.CESIUM_BASE_URL='lib/'</script><script src="lib/Cesium.js"></script><script type="module" src="src/app.js?v=6c48be767a"></script>
+<script>window.CESIUM_BASE_URL='lib/'</script><script src="lib/Cesium.js"></script><script type="module" src="src/app.js?v=82946ee82c"></script>
 </body></html>

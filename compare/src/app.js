@@ -1,4 +1,4 @@
-import {createScene} from './scene.js?v=6c48be767a';
+import {createScene} from './scene.js?v=82946ee82c';
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],stage=$('.stage'),status=$('.stage-status'),mix=$('.mix');
 const press=(list,b)=>{for(const x of list)x.setAttribute('aria-pressed',x===b)};
 try{
