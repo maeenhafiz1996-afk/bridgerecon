@@ -28,8 +28,8 @@ Title, one-line description, view buttons (Overview, Side, Underside, Pier, Step
 - **Parts**: one checkbox per part group with element count.
 - **Colour by**: material or confidence, with legend in confidence mode.
 - **Cut**: slider that removes everything south of a station.
-- **Extras**: edges, water surface (illustrative).
-- **Help and data source**: mouse help, then the Hamburg data credit.
+- **Display**: edges, city, water. City and water are on by default, load after the bridge and are the Astra scene (`city.glb`, `water.glb`); if one fails to load its switch is disabled and says so. The cut applies to the bridge only.
+- **Help and data source**: mouse help, then the credits for city, map and Hamburg data.
 ### 3. Stage
 3D canvas. Drag to orbit, right-drag to pan, wheel to zoom, click to select. States: loading, error.
 ### 4. Property card

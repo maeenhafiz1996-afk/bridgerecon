@@ -1,4 +1,4 @@
-import {loadModel} from './api.js';
+import {loadModel,loadScenery} from './api.js';
 import {createScene} from './scene.js';
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 const status=$('.stage-status'),card=$('.card');
@@ -22,7 +22,12 @@ try{
   for(const r of all('[name=color]'))r.addEventListener('change',()=>{view.colorBy(r.value);$('.legend').hidden=r.value!=='confidence'});
   const cut=$('.cut-slider'),max=+cut.max;
   cut.addEventListener('input',()=>{const s=+cut.value,off=s>=max;view.cutAt(off?1e4:s);$('.cut-value').textContent=off?'No cut':`Cut ${Math.abs(s)} m ${s<0?'north':'south'} of the bridge centre`});
-  $('.edge-toggle').addEventListener('change',e=>view.edges(e.target.checked));$('.water-toggle').addEventListener('change',e=>view.water(e.target.checked));
+  $('.edge-toggle').addEventListener('change',e=>view.edges(e.target.checked));
   $('.card-hide').addEventListener('click',()=>{view.hideSelected();card.hidden=true});$('.card-close').addEventListener('click',()=>{view.clear();card.hidden=true});
   go($('.view-button'),true);status.hidden=true;
+  // the bridge shows first; city and water follow, and a failure only disables their switch
+  for(const name of ['city','water']){
+    const box=$(`.${name}-toggle`);box.addEventListener('change',()=>view.showScenery(name,box.checked));
+    loadScenery(name).then(b=>view.addScenery(name,b,box.checked)).catch(err=>{console.error(err);box.checked=false;box.disabled=true;box.nextElementSibling.textContent+=' (could not be loaded)'});
+  }
 }catch(err){console.error(err);status.textContent='The model could not be shown. Check that the browser supports WebGL, then reload the page.'}
