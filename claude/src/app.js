@@ -1,5 +1,5 @@
-import {loadJson} from './api.js';
-import {createScene} from './scene.js';
+import {loadJson} from './api.js?v=b1143800bb';
+import {createScene} from './scene.js?v=b1143800bb';
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 const status=$('.stage-status'),card=$('.card');
 try{
