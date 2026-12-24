@@ -1,7 +1,7 @@
-import {fileUrl,loadJson,loadCesium,LIB} from './api.js?v=b1143800bb';
+import {fileUrl,loadJson,loadCesium,LIB} from './api.js?v=163ff79eec';
 // Frame: metres, x north-north-west along the bridge, y west, z height.
-// --- the Astra page's views, same values except Roadway's heading (Astra 1.33; a lamp mast of this model stands there): focus x,y,z · heading · pitch · distance
-export const VIEWS={'Bridge':[0,0,6,.56,.53,192],'HafenCity':[0,0,1,.24,1.02,404],'North up':[0,0,6,1.9666,1.57076,246],'Waterline':[-30,-1,5,.97,-.055,47],'Underside':[-23,-13,7.75,.77,-.32,14],'Railing':[-29,-12.5,9,.65,.20,11],'Roadway':[-12,.5,10,1.40,.23,34],'Lookout':[33,11,9.2,3.94,.48,24]};
+// --- the Astra page's views, same values (Side was added to both) except Roadway's heading (Astra 1.33; a lamp mast of this model stands there): focus x,y,z · heading · pitch · distance
+export const VIEWS={'Bridge':[0,0,6,.56,.53,192],'HafenCity':[0,0,1,.24,1.02,404],'North up':[0,0,6,1.9666,1.57076,246],'Side':[0,0,8,3.392,.031,165],'Waterline':[-30,-1,5,.97,-.055,47],'Underside':[-23,-13,7.75,.77,-.32,14],'Railing':[-29,-12.5,9,.65,.20,11],'Roadway':[-12,.5,10,1.40,.23,34],'Lookout':[33,11,9.2,3.94,.48,24]};
 const WIDE={'North up':.70,'Bridge':.49,'HafenCity':.58}; // extra distance on wide screens, same as Astra
 // --- tunable constants
 const MIN_RANGE=1.6,MAX_RANGE=695;     // camera distance limits, m
