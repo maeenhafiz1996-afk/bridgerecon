@@ -1,30 +1,30 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Baakenhafenbrücke 3D viewer</title>
-<link rel="stylesheet" href="src/tokens.css"><link rel="stylesheet" href="src/style.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script><link rel="stylesheet" href="../nav.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Baakenhafenbrücke: Claude model</title>
+<meta name="cesium-lib" content="../compare/lib/">
+<link rel="stylesheet" href="src/tokens.css"><link rel="stylesheet" href="src/style.css"><link rel="stylesheet" href="../nav.css"></head>
 <body><div class="site-nav" role="navigation" aria-label="Pages"><a class="site-link" href="../astra/">Astra</a><a class="site-link" href="../claude/" aria-current="page">Claude</a><a class="site-link" href="../compare/">Compare</a></div>
-<header class="topbar">
-  <h1 class="topbar-title">Baakenhafenbrücke</h1><p class="topbar-lead">Reconstructed IFC model, Hamburg HafenCity</p>
-  <nav class="view-buttons" aria-label="Camera views">
-    <button class="view-button view-overview" data-view="overview">Overview</button><button class="view-button view-side" data-view="side">Side</button><button class="view-button view-underside" data-view="underside">Underside</button>
-    <button class="view-button view-pier" data-view="pier">Pier</button><button class="view-button view-steps" data-view="steps">Steps</button><button class="view-button view-top" data-view="top">Top</button>
-  </nav>
-</header>
+<header class="topbar"><h1 class="topbar-title">Baakenhafenbrücke</h1><p class="topbar-lead">Claude’s IFC model in CesiumJS, HafenCity, Hamburg</p></header>
+<nav class="views" aria-label="Views and surroundings">
+  <button class="button view-button view-bridge" data-view="Bridge" aria-pressed="true">Bridge</button><button class="button view-button view-hafencity" data-view="HafenCity" aria-pressed="false">HafenCity</button><button class="button view-button view-north" data-view="North up" aria-pressed="false">North up</button><button class="button view-button view-waterline" data-view="Waterline" aria-pressed="false">Waterline</button><button class="button view-button view-underside" data-view="Underside" aria-pressed="false">Underside</button><button class="button view-button view-railing" data-view="Railing" aria-pressed="false">Railing</button><button class="button view-button view-roadway" data-view="Roadway" aria-pressed="false">Roadway</button><button class="button view-button view-lookout" data-view="Lookout" aria-pressed="false">Lookout</button>
+  <div class="layer-toggles"><label class="toggle"><input class="city-toggle" type="checkbox" checked><span>City</span></label><label class="toggle"><input class="water-toggle" type="checkbox" checked><span>Water</span></label></div>
+</nav>
 <aside class="sidebar">
-  <fieldset class="side-group parts"><legend class="side-heading">Parts</legend><div class="part-list"></div><button class="show-all">Show all parts</button>
+  <fieldset class="side-group parts"><legend class="side-heading">Parts</legend><div class="part-list"></div><button class="button show-all">Show all parts</button>
     <template class="part-template"><label class="side-row"><input type="checkbox" checked><span class="part-name"></span><span class="part-count"></span></label></template></fieldset>
   <fieldset class="side-group coloring"><legend class="side-heading">Colour by</legend>
     <label class="side-row"><input type="radio" name="color" value="material" checked><span>Material</span></label><label class="side-row"><input type="radio" name="color" value="confidence"><span>Confidence</span></label>
     <ul class="legend" hidden><li class="legend-item legend-high">High: measured</li><li class="legend-item legend-medium">Medium: partly measured</li><li class="legend-item legend-low">Low: largely assumed</li></ul></fieldset>
   <fieldset class="side-group cutting"><legend class="side-heading">Cut across the bridge</legend><input class="cut-slider" type="range" min="-85" max="90" value="90" step="1" aria-label="Cut position along the bridge"><p class="cut-value">No cut</p></fieldset>
-  <fieldset class="side-group extras"><legend class="side-heading">Display</legend><label class="side-row"><input class="edge-toggle" type="checkbox" checked><span>Edges</span></label><label class="side-row"><input class="city-toggle" type="checkbox" checked><span>City</span></label><label class="side-row"><input class="water-toggle" type="checkbox" checked><span>Water</span></label></fieldset>
-  <p class="side-help">Drag to rotate, right-drag to move, scroll to zoom. Click a part for its details.</p>
-  <p class="side-sources">City and water come from the Astra viewer and are approximate. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL 1.0. Bridge based on data from Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (<a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>), modified.</p>
+  <p class="side-help">Drag to orbit, Shift-drag or right-drag to pan, scroll to zoom. Click a part for its details.</p>
+  <p class="side-sources">City and water come from the Astra viewer and are approximate. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL 1.0. GCG2016 geoid © BKG, CC BY 4.0. Bridge based on data from Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (<a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>), modified. <a class="license-link" href="../compare/lib/Cesium-license.txt">CesiumJS licences</a>.</p>
 </aside>
-<main class="stage"><canvas class="stage-canvas" aria-label="3D model of the bridge"></canvas><p class="stage-status" role="status">Loading model…</p>
+<main class="stage"><div class="stage-view" role="img" aria-label="3D model of the bridge"></div>
+  <div class="hud"><strong class="hud-name">Bridge</strong><span class="hud-distance"></span></div>
+  <div class="zoom"><button class="zoom-button zoom-in" aria-label="Zoom in">+</button><button class="zoom-button zoom-out" aria-label="Zoom out">−</button><button class="zoom-button zoom-reset" aria-label="Reset view">↺</button></div>
+  <p class="stage-status" role="status">Loading CesiumJS and the bridge…</p>
   <section class="card" hidden aria-live="polite"><h2 class="card-title"></h2>
     <dl class="card-list"><dt class="card-label">IFC class</dt><dd class="card-value" data-field="cls"></dd><dt class="card-label">Material</dt><dd class="card-value" data-field="material"></dd><dt class="card-label">Source</dt><dd class="card-value" data-field="source"></dd><dt class="card-label">Confidence</dt><dd class="card-value" data-field="confidence"></dd><dt class="card-label">Accuracy</dt><dd class="card-value" data-field="accuracy"></dd><dt class="card-label">Note</dt><dd class="card-value" data-field="note"></dd></dl>
-    <div class="card-actions"><button class="card-hide">Hide part</button><button class="card-close">Close</button></div></section>
+    <div class="card-actions"><button class="button card-hide">Hide part</button><button class="button card-close">Close</button></div></section>
 </main>
 <script type="module" src="src/app.js"></script>
 </body></html>

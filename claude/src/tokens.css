@@ -1,9 +1,9 @@
-/* Every design value lives here. No token is set from JavaScript; scene.js only reads --bg, --accent, --high, --medium, --low. */
+/* Every design value lives here, matched to the Astra page. No token is set from JavaScript; scene.js only reads --sky, --pick, --high, --medium, --low. */
 :root{
-  --bg:#e3e9ee; --panel:#fff; --ink:#1c252c; --ink-soft:#55636e; --edge:#cdd6dd; --hover:#eef2f5;
-  --accent:#a83a16; --accent-ink:#fff; --high:#2f7d5b; --medium:#c98a1b; --low:#b5403a;
-  --font:"Segoe UI",system-ui,sans-serif; --fs-title:18px; --fs-body:14px; --fs-small:12.5px; --fw-strong:600; --lh:1.45;
-  --sp-1:4px; --sp-2:8px; --sp-3:14px; --sp-4:20px; --radius:6px; --side-w:250px; --card-w:330px;
-  --shadow:0 4px 18px rgb(28 37 44 / .16); --dur-fast:140ms;
+  --sky:#dce9f0; --bg:#e4edf0; --panel:#fff; --strip:#f6f9f9; --ink:#173b45; --ink-soft:#536f78; --edge:#c5d5d8; --hover:#eaf4f3;
+  --accent:#10635f; --accent-ink:#fff; --pick:#e2631f; --high:#2f9d6b; --medium:#e0a02a; --low:#d0483f;
+  --font:system-ui,"Segoe UI",sans-serif; --fs-title:clamp(21px,2.3vw,30px); --fs-zoom:20px; --fs-body:14px; --fs-small:12.5px; --fw-strong:630; --lh:1.4;
+  --sp-1:4px; --sp-2:8px; --sp-3:14px; --sp-4:20px; --radius:8px; --side-w:250px; --card-w:330px;
+  --shadow:0 3px 13px rgb(37 51 65 / .16); --dur-fast:140ms;
 }
-@media (max-width:760px){ :root{ --side-w:100%; --card-w:auto; --fs-title:16px; } }
+@media (max-width:760px){ :root{ --side-w:100%; --card-w:auto; --fs-title:20px; --fs-body:13px; --sp-3:10px; } }

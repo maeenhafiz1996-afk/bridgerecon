@@ -1,15 +1,20 @@
-// The only link to the model. Shape: {elements:[{name,cls,part,material,color:[r,g,b],source,confidence,accuracy,note,v,f}]}
-// v = base64 Float32 x,y,z in the bridge frame (s along the bridge, t across to the east, z = DHHN2016 height); f = base64 Uint32 triangles.
-const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;
-// City or water around the bridge as glTF bytes (y up, Astra frame), from the page itself in the single-file version.
-export async function loadScenery(name){
-  const inline=document.getElementById(`${name}-data`);
-  if(inline)return bytes(inline.textContent);
-  const r=await fetch(`./${name}.glb`);if(!r.ok)throw new Error(r.status);return r.arrayBuffer();
+// The only link to the data.
+// model.json: {elements:[{name,cls,part,material,color:[r,g,b] 0-1 sRGB,source,confidence,accuracy,note}]}; an element's index is its feature id in bridge.glb.
+// *.glb: x north-north-west along the bridge, height up; placement.json: 4x4 matrix from that frame to the globe.
+// The single-file version carries every file gzipped in <script id="data-NAME">.
+const inline=name=>document.getElementById(`data-${name}`);
+export async function fileUrl(path,mime='application/octet-stream'){
+  const el=inline(path.split('/').pop());if(!el)return path;
+  const raw=Uint8Array.from(atob(el.textContent),c=>c.charCodeAt(0));
+  const file=new Blob([await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()],{type:mime});
+  // Cesium's credit line strips blob: addresses, so images become data: addresses
+  if(mime.startsWith('image/'))return new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(file)});
+  return URL.createObjectURL(file);
 }
-export async function loadModel(){
-  const inline=document.getElementById('model-data');
-  const m=inline?JSON.parse(inline.textContent):await fetch('./model.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-  for(const e of m.elements){e.v=new Float32Array(bytes(e.v));e.f=new Uint32Array(bytes(e.f))}
-  return m;
+export async function loadJson(path){const r=await fetch(await fileUrl(path));if(!r.ok)throw new Error(`${path}: ${r.status}`);return r.json()}
+// lib is where Cesium.js, its licence and logo lie; index.html may point elsewhere with <meta name="cesium-lib">
+export const LIB=document.querySelector('meta[name=cesium-lib]')?.content??'lib/';
+export async function loadCesium(){
+  window.CESIUM_BASE_URL=LIB;const s=document.createElement('script');s.src=await fileUrl(LIB+'Cesium.js','text/javascript');
+  await new Promise((ok,no)=>{s.onload=ok;s.onerror=()=>no(new Error('CesiumJS did not load'));document.head.append(s)});return window.Cesium;
 }

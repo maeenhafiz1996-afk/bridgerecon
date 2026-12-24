@@ -3,42 +3,43 @@
 ## Goal
 Lets anyone inspect the reconstructed bridge without BIM software: orbit it, switch parts on and off, click a part to see where its geometry came from and how far to trust it. Calm, technical, light; the model is the main thing on screen.
 
+Built on CesiumJS (`lib/`), with the same scene, view buttons and look as the Astra page so the two can be compared directly.
+
 ## Design tokens
-All in `src/tokens.css`.
+All in `src/tokens.css`. None is set from code; `scene.js` reads `--sky`, `--pick`, `--high`, `--medium`, `--low`.
 
 | token | value | role |
 |---|---|---|
-| Colors `--bg` | #e3e9ee | sky behind the model (also read by the 3D scene) |
-| `--panel` | #ffffff | header, sidebar, property card |
-| `--ink` / `--ink-soft` | #1c252c / #55636e | text / labels and help |
-| `--edge` | #cdd6dd | borders |
-| `--accent` / `--accent-ink` | #a83a16 / #ffffff | selected part, active button, focus |
-| `--high` `--medium` `--low` | #2f7d5b #c98a1b #b5403a | confidence colours, legend and model |
-| Type `--fs-title` `--fs-body` `--fs-small` | 18 / 14 / 12.5 px | title / controls / help |
+| Colors `--sky` | #dce9f0 | behind the 3D scene |
+| `--bg` / `--panel` / `--strip` | #e4edf0 / #fff / #f6f9f9 | page / header, sidebar, cards / view-button row |
+| `--ink` / `--ink-soft` | #173b45 / #536f78 | text / labels and help |
+| `--edge` / `--hover` | #c5d5d8 / #eaf4f3 | borders / zoom button hover |
+| `--accent` / `--accent-ink` | #10635f / #fff | active view, focus, links |
+| `--pick` | #e2631f | selected part |
+| `--high` `--medium` `--low` | #2f9d6b #e0a02a #d0483f | confidence colours, legend and model |
+| Type `--fs-title` `--fs-zoom` `--fs-body` `--fs-small` | 21-30 / 20 / 14 / 12.5 px | title / zoom buttons / controls / help |
 | Spacing `--sp-1..4` | 4 / 8 / 14 / 20 px | gaps and padding |
-| Radii `--radius` | 6 px | buttons, card |
+| Radii `--radius` | 8 px | buttons, cards |
 | Motion `--dur-fast` | 140 ms | hover |
-
-No tokens are set from code.
 
 ## Layout
 ### 1. Header
-Title, one-line description, view buttons (Overview, Side, Underside, Pier, Steps, Top). Active view uses `--accent`.
-### 2. Sidebar
-- **Parts**: one checkbox per part group with element count.
+Title and one-line description.
+### 2. View row
+Bridge, HafenCity, North up, Waterline, Underside, Railing, Roadway, Lookout: Astra's names and cameras (`VIEWS` in `scene.js`). On the right: City and Water switches, both on by default. If one fails to load its switch is disabled and says so.
+### 3. Sidebar
+- **Parts**: one checkbox per part group with element count; Show all parts.
 - **Colour by**: material or confidence, with legend in confidence mode.
-- **Cut**: slider that removes everything south of a station.
-- **Display**: edges, city, water. City and water are on by default, load after the bridge and are the Astra scene (`city.glb`, `water.glb`); if one fails to load its switch is disabled and says so. The cut applies to the bridge only.
-- **Help and data source**: mouse help, then the credits for city, map and Hamburg data.
-### 3. Stage
-3D canvas. Drag to orbit, right-drag to pan, wheel to zoom, click to select. States: loading, error.
-### 4. Property card
+- **Cut**: slider that removes the bridge south of a station. City and water stay whole.
+- **Help and sources**.
+### 4. Stage
+Cesium canvas on `.stage-view`. Drag to orbit, Shift- or right-drag to pan, wheel or pinch to zoom, click to select. States: loading, error.
+- **View label** top left: view name and distance. **Zoom buttons** top right: in, out, reset.
+### 5. Property card
 Bottom right of the stage. Hidden until a part is selected. Name, IFC class, material, source, confidence, expected accuracy, note; Hide part and Close buttons.
 Below 760 px the sidebar moves under the stage.
-
-### 5. Page switcher (website only)
+### 6. Page switcher (website only)
 `scripts/build_site.py` adds the dark strip with Astra, Claude and Compare above the header. Its tokens are in `site/nav.css`.
 
 ## Motion
-- **M1** Camera moves to a chosen view: view button, 700 ms ease-in-out (`FLY_MS` in `scene.js`); jumps on reduced motion.
-- **M2** Button hover: `--dur-fast`.
+- **M1** Button hover: `--dur-fast`. Views change at once, as on the Astra page.
