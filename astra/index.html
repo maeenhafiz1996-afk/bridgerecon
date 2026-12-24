@@ -13,6 +13,7 @@ small{font-size:12px;color:#536f78}
 nav{padding:10px clamp(14px,2.3vw,36px);background:#f6f9f9;gap:6px;border-block:1px solid #d6dfe0}
 button,select,.modes{font:inherit;color:inherit;background:#fff;border-radius:8px;border:1px solid #c5d5d8;padding:7px 12px;cursor:pointer}
 button:hover{border-color:#007d7a}button.active{color:white;background:#10635f;border-color:#10635f}
+.download{color:#fff;background:#10635f;border:1px solid #10635f;border-radius:8px;padding:7px 12px;text-decoration:none}.download:hover{background:#0b4e4b}
 .modes{cursor:auto;gap:14px;margin-left:auto}
 label,input{cursor:pointer;accent-color:#10635f}
 section{position:relative;flex:1;min-height:320px;overflow:hidden}
@@ -36,13 +37,13 @@ summary{cursor:pointer}
 <main><div class="site-nav" role="navigation" aria-label="Pages"><a class="site-link" href="../astra/" aria-current="page">Astra</a><a class="site-link" href="../claude/">Claude</a><a class="site-link" href="../compare/">Compare</a></div>
 <header><div><h1>Baakenhafenbrücke <span>HafenCity · Hamburg</span></h1><small>CesiumJS &nbsp; / &nbsp; 53.539322° N &nbsp; 10.007911° E</small></div>
 <div class="stats"><div><strong>166 m</strong><small>Overall length</small></div><div><strong>60 m</strong><small>Main span</small></div><div><strong>21–25 m</strong><small>Deck width</small></div></div></header>
-<nav id="nav"><div class="modes" id="modes"><label><input type="checkbox" id="surround" checked>City</label><label><input type="checkbox" id="wet" checked>Water</label></div></nav>
+<nav id="nav"><div class="modes" id="modes"><label><input type="checkbox" id="surround" checked>City</label><label><input type="checkbox" id="wet" checked>Water</label></div><a class="download" href="download/Baakenhafenbruecke_Astra.ifc" download title="BIM model, IFC4X3, about 6 MB, converted from this viewer’s geometry">Download BIM (IFC)</a></nav>
 <section><div id="scene"></div><div class="hud"><b id="name">Bridge</b><br><small id="distance"></small></div>
 <div id="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset view">↺</button></div>
 <div id="load" role="status">Loading CesiumJS and bridge geometry…</div></section>
 <footer><div>© <a target="_blank" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Approximate site and elevations</div>
 <div class="hint">Drag to orbit · Shift-drag to pan · Scroll to zoom</div>
-<details><summary>Model information</summary><div class="note">The <a target="_blank" href="https://www.brueckenbaupreis.de/wp-content/uploads/DBBP_Dokumentation_2014.pdf#page=15">2014 German Bridge Prize project sheet</a> supplies the overall length, main span and width. The two side spans are assumed equal. The model extends the scanned geometry at the abutments.<p>WGS84 position and bearing follow the <a target="_blank" href="https://www.openstreetmap.org/way/314406628">mapped crossing</a>. City massing, deck heights and a fixed water level illustrate the site. No live tide or surveyed elevation is implied.</p><p>Map data © OpenStreetMap contributors, ODbL 1.0. GCG2016 geoid © Bundesamt für Kartographie und Geodäsie – BKG – Deutschland, CC BY 4.0. <a id="lic" download="Cesium-license.txt">CesiumJS licenses</a>.</p></div></details>
+<details><summary>Model information</summary><div class="note">The <a target="_blank" href="https://www.brueckenbaupreis.de/wp-content/uploads/DBBP_Dokumentation_2014.pdf#page=15">2014 German Bridge Prize project sheet</a> supplies the overall length, main span and width. The two side spans are assumed equal. The model extends the scanned geometry at the abutments.<p>The IFC download was converted from this viewer’s display geometry. It is not an original IFC export by Astra, and the element types were assigned during conversion.</p><p>WGS84 position and bearing follow the <a target="_blank" href="https://www.openstreetmap.org/way/314406628">mapped crossing</a>. City massing, deck heights and a fixed water level illustrate the site. No live tide or surveyed elevation is implied.</p><p>Map data © OpenStreetMap contributors, ODbL 1.0. GCG2016 geoid © Bundesamt für Kartographie und Geodäsie – BKG – Deutschland, CC BY 4.0. <a id="lic" download="Cesium-license.txt">CesiumJS licenses</a>.</p></div></details>
 </footer></main>
 <script>
 'use strict';

@@ -9,6 +9,7 @@ input{accent-color:var(--accent);cursor:pointer} a{color:var(--accent)}
 .views{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px var(--sp-4);background:var(--strip);border-block:1px solid var(--edge)}
 .view-button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .layer-toggles{display:flex;gap:var(--sp-3);margin-left:auto;padding:7px 12px;background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius)}
+.download{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);text-decoration:none}
 .toggle{display:flex;align-items:center;gap:var(--sp-1);cursor:pointer}
 .sidebar{overflow:auto;padding:var(--sp-3) var(--sp-4);background:var(--panel);border-right:1px solid var(--edge)}
 .side-group{margin:0 0 var(--sp-4);padding:0;border:0}

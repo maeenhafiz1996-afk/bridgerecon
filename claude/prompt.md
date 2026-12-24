@@ -26,7 +26,7 @@ All in `src/tokens.css`. None is set from code; `scene.js` reads `--sky`, `--pic
 ### 1. Header
 Title and one-line description.
 ### 2. View row
-Bridge, HafenCity, North up, Side, Waterline, Underside, Railing, Roadway, Lookout: Astra's names and cameras (`VIEWS` in `scene.js`). On the right: City and Water switches, both on by default. If one fails to load its switch is disabled and says so.
+Bridge, HafenCity, North up, Side, Waterline, Underside, Railing, Roadway, Lookout: Astra's names and cameras (`VIEWS` in `scene.js`). On the right: City and Water switches, both on by default. If one fails to load its switch is disabled and says so. After them the Download BIM (IFC) button (`.download`), which is left out of the offline single file.
 ### 3. Sidebar
 - **Parts**: one checkbox per part group with element count; Show all parts.
 - **Colour by**: material or confidence, with legend in confidence mode.
